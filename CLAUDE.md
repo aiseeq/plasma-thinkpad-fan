@@ -10,7 +10,7 @@ Plasma 6 panel widget (QML, `package/`) plus bash helpers in `/usr/local/bin` (`
   Зачем: the widget's sensors do not bind to undefined for good and show 0 °C
 - Throttling — by the growth of `package_throttle_count`; `*_total_time_ms` is always 0 on Meteor Lake.
   Зачем: throttling is not reported as absent because the time counters stay at 0 on Meteor Lake
-- The tachometer in `/proc/acpi/ibm/fan` lies (300/600/2300 while spinning): measure RPM at `/sys/class/hwmon/hwmon*/fan1_input` of the hwmon named `thinkpad`.
+- Measure RPM at `/sys/class/hwmon/hwmon*/fan1_input` of the hwmon named `thinkpad`: `/proc/acpi/ibm/fan` was recorded showing 300/600/2300 while spinning (not reproduced on 2026-12-03 at 5600-5700 RPM; low speeds not checked).
   Зачем: fan speed is not judged by the /proc tachometer, which reports false RPM
 - Sensor ids — `busctl --user call org.kde.ksystemstats1 /org/kde/ksystemstats1 org.kde.ksystemstats1 allSensors` (qdbus cannot).
 - Machine config around it (`thinkpad_acpi fan_control=1`, thinkfan) lives in `~/git/machine`, not here.
